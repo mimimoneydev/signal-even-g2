@@ -137,6 +137,16 @@ describe('G2 screen formatter', () => {
     expect(optionsScreen).toContain('AI READING (0.92) AI')
     expect(optionsScreen).toContain('A Paper buy 0.05 BTC')
     expect(optionsScreen).toContain('PAPER ONLY · NOT ADVICE')
+    const rulesScreen = formatScreen({
+      kind: 'aioptions',
+      interpretation: {
+        ...interpretation,
+        result: { ...interpretation.result, source: 'rules' },
+      },
+      index: 0,
+    })
+    expect(rulesScreen).toContain('AI READING (0.92) RULES')
+    expect(rulesScreen).toContain('PAPER ONLY · NOT ADVICE')
     const sent = formatScreen({ kind: 'paperorder', text: 'PAPER ORDER BUY 0.05 BTC', orderId: 'ord-1', canUndo: true })
     expect(sent).toContain('tap=UNDO (3s)')
   })
