@@ -4,6 +4,7 @@ A voice-first paper-trading session on smart glasses: a deterministic Binance ba
 
 **Tracks:** 03 Exchanges & Stocks (primary) · 04 AI Assistants & Work (second) · **Also eligible:** Best Telegram integration
 **Hackathon:** [Heads Up: Even Realities](https://dorahacks.io/hackathon/even-realities/detail)
+**Submission:** [source](https://github.com/mimimoneydev/signal-even-g2) · [demo video](https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.1.0/signal-demo.mp4)
 
 ---
 
