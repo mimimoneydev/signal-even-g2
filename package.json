@@ -1,0 +1,21 @@
+{
+  "name": "signal-g2-hackathon",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["server", "apps/signal-g2"],
+  "scripts": {
+    "dev": "concurrently -k -n server,app -c cyan,green \"npm:dev:server\" \"npm:dev:app\"",
+    "dev:server": "npm run dev -w server",
+    "dev:app": "npm run dev -w apps/signal-g2",
+    "build": "npm run build -w server && npm run build -w apps/signal-g2",
+    "test": "npm test -w server && npm test -w apps/signal-g2",
+    "simulate": "npm run simulate -w apps/signal-g2",
+    "demo": "tsx scripts/demo.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

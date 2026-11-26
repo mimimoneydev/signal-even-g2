@@ -1,0 +1,21 @@
+{
+  "package_id": "com.headsup.signalg2",
+  "edition": "202601",
+  "name": "Signal",
+  "version": "0.1.0",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Fetch filtered Telegram messages and send your replies",
+      "whitelist": ["http://localhost:8787"]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Optional short voice commands such as yes or tomorrow"
+    }
+  ],
+  "supported_languages": ["en"]
+}
