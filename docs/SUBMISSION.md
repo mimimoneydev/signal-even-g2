@@ -37,7 +37,9 @@ Crypto-curious professionals and founders who want to practise a decision loop o
 ## Links and assets
 
 - Repository: https://github.com/mimimoneydev/signal-even-g2
-- Demo video (≤3 min): https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.1.0/signal-demo.mp4 — 70-second simulator screen recording; local copy `docs/demo-video/signal-demo.mp4` (unedited capture: `signal-demo-raw.mp4`)
+- Demo video (≤3 min): https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-g2-demo.mp4 — 96-second captioned simulator recording labeled "Signal Futures"; local copy `docs/futures-video/signal-futures-g2-demo.mp4`
+- Text transcript: https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-transcript.txt
+- Earlier 70-second cut: https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.1.0/signal-demo.mp4
 - Storyboard: `docs/DEMO_SCRIPT.md`
 - Test report: `docs/TEST_REPORT.md`
 - Feature requests: `docs/FEATURE_REQUESTS.md`

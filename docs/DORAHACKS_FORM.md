@@ -72,7 +72,13 @@ Pair on G2 with a six-digit bot code and device suffix. The SESSION screen shows
 https://github.com/mimimoneydev/signal-even-g2
 ```
 
-## Demo video URL (70 seconds)
+## Demo video URL (96 seconds, recommended)
+
+```text
+https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-g2-demo.mp4
+```
+
+Earlier 70-second cut, if a second link is needed:
 
 ```text
 https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.1.0/signal-demo.mp4
@@ -126,7 +132,7 @@ Team members: [YOUR NAME]
 - [ ] Build name: Signal
 - [ ] Tracks: 03 primary, 04 second; Best Telegram if a separate option
 - [ ] Repo URL pasted and public
-- [ ] Demo video URL pasted and public (70 seconds, under the 3-minute limit)
+- [ ] Demo video URL pasted and public (96 seconds, under the 3-minute limit)
 - [ ] Main description pasted
 - [ ] Feature requests pasted if the optional field exists
 - [ ] `.ehpk` uploaded if the optional field exists

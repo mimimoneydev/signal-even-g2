@@ -4,7 +4,7 @@ A voice-first paper-trading session on smart glasses: a deterministic Binance ba
 
 **Tracks:** 03 Exchanges & Stocks (primary) · 04 AI Assistants & Work (second) · **Also eligible:** Best Telegram integration
 **Hackathon:** [Heads Up: Even Realities](https://dorahacks.io/hackathon/even-realities/detail)
-**Submission:** [source](https://github.com/mimimoneydev/signal-even-g2) · [demo video](https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.1.0/signal-demo.mp4)
+**Submission:** [source](https://github.com/mimimoneydev/signal-even-g2) · [captioned demo](https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-g2-demo.mp4) · [transcript](https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-transcript.txt)
 
 ---
 
@@ -94,7 +94,7 @@ Express backend ── SQLite (devices, session, interpretations, orders, alerts
 ## Verification status
 
 - **36 automated tests pass** (29 backend, 7 frontend), including deterministic backtest, AI JSON parsing and rules fallback, paper order/undo, alerts, Binance quotes and screen layout.
-- **70-second recorded demo:** `docs/demo-video/signal-demo.mp4` (1280×720 simulator screen recording with burned-in captions); unedited 72-second capture: `signal-demo-raw.mp4`.
+- **96-second captioned demo:** `docs/futures-video/signal-futures-g2-demo.mp4` with a timestamped text transcript at `docs/futures-video/signal-futures-transcript.txt`; the shorter first cut remains `docs/demo-video/signal-demo.mp4`.
 - The demo shows the honest `RULES` fallback because no live OpenRouter key was available; the `AI` path is covered by a stubbed HTTP test.
 - End-to-end demo verified: session → backtest → options → Telegram delivery → paper order → undo → alert → voice command.
 - SQLite state verified to survive a backend restart; per-device message IDs are scoped.
@@ -106,7 +106,8 @@ Express backend ── SQLite (devices, session, interpretations, orders, alerts
 |---|---|
 | `npm run dev` | Backend + Vite together |
 | `npm run simulate` | Even Hub simulator |
-| `npm run demo` | Automated demo + screenshots |
+| `npm run demo` | Short automated demo + screenshots |
+| `npm run demo:futures` | Longer-hold demo used for the captioned Signal Futures video |
 | `npm test` | All unit/integration tests |
 | `npm run build` | Type-check + production builds |
 | `npm run pack -w apps/signal-g2` | Create `signal.ehpk` |

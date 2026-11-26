@@ -30,6 +30,10 @@ The recording was driven end to end against the mock backend. No OpenRouter key 
 3. Burn in captions with ffmpeg, trimming the first two seconds and padding to 1280×720. Captions must match the screen they describe; the previous cut had captions offset by one chapter and was replaced.
 4. Keep the final file under three minutes and verify duration/codec before uploading.
 
+## Second captioned video
+
+`docs/futures-video/signal-futures-g2-demo.mp4` is a 96-second, differently labeled cut: **Signal Futures — G2 in operation**. It uses `npm run demo:futures` with longer holds, a new seven-frame set in `docs/futures-frames/`, and on-video captions that transcribe what is happening on each screen. The exact caption text, with timestamps, is in `docs/futures-video/signal-futures-transcript.txt`. The first 70-second cut remains available as `docs/demo-video/signal-demo.mp4`.
+
 ## Highest-value future upgrade
 
 If G2 hardware is available, replace the simulator window with a real-device shot of the session → options → undo loop. That is still the strongest evidence for display/voice UX scoring.
