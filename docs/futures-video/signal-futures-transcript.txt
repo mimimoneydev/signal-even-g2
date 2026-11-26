@@ -1,0 +1,67 @@
+SIGNAL FUTURES - G2 IN OPERATION
+Text transcript of the on-video captions
+Video: signal-futures-g2-demo.mp4 (96 seconds, 1280x720, no audio track)
+
+Note: there is no spoken audio in this video. The "transcription" below is the exact text burned into the video, with the on-glasses state visible at that moment.
+
+00:00 - 00:04
+[Title card]
+Signal Futures
+G2 in operation - live paper-trading loop
+
+00:04 - 00:15
+[Glasses display: SESSION 1/3 with live Binance prices, qty, value and PnL]
+PAIRING COMPLETE
+SESSION shows paper positions priced live from Binance.
+
+00:15 - 00:25
+[Glasses display: BT 15m BTC 96c, SMA7x25, win rate, simulated return, drawdown]
+A tap runs a deterministic SMA7x25 backtest
+on 96 public 15-minute Binance candles.
+
+00:25 - 00:35
+[Glasses display: AI READING (0.60) RULES with options A, B and C]
+AI READING (0.60) RULES: three selectable options.
+No live key here, so the fallback is clearly labelled.
+
+00:35 - 00:42
+[Glasses display: > PAPER ORDER SENT with tap=UNDO (3s)]
+One tap sends a paper order and a receipt to Telegram.
+The three-second undo window opens.
+
+00:42 - 00:48
+[Glasses display: > PAPER CANCELLED with the previous order text]
+A second tap cancels the order.
+The position is restored and Telegram gets PAPER CANCELLED.
+
+00:48 - 00:55
+[Glasses display: back to SESSION with refreshed position values]
+The ledger refreshes to the new session state.
+Nothing real was traded.
+
+00:55 - 01:08
+[Glasses display: LATEST CHANNELS digest]
+Long press opens the digest. The SOL alert was sent to Telegram;
+this card shows the cached session snapshot.
+
+01:08 - 01:30
+[Glasses display: AI READING for ETH after a spoken command]
+Spoken command: backtest ETH and give me options.
+A fresh backtest becomes fresh options, with the same one-tap loop.
+
+01:30 - 01:36
+[Closing card]
+What's next for Signal
+Live AI key - real Telegram bot - G2 hardware - live voice
+Paper only - not advice
+
+Demo verification printed by the run:
+PASS: session -> backtest -> options -> paper order -> undo -> alert -> voice
+Telegram messages: 5
+Paper positions: 3
+
+Honesty notes:
+- The demo runs in mock mode with the Even Hub simulator, not on physical G2 hardware.
+- No OpenRouter key was set, so the screen honestly says RULES rather than AI.
+- The voice command is injected through the backend transcript channel because the simulator has no microphone-injection endpoint.
+- Binance is read-only public REST. All orders are paper-only and reversible.

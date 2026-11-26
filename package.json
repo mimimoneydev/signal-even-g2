@@ -11,7 +11,8 @@
     "build": "npm run build -w server && npm run build -w apps/signal-g2",
     "test": "npm test -w server && npm test -w apps/signal-g2",
     "simulate": "npm run simulate -w apps/signal-g2",
-    "demo": "tsx scripts/demo.ts"
+    "demo": "tsx scripts/demo.ts",
+    "demo:futures": "tsx scripts/demo-futures.ts"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
