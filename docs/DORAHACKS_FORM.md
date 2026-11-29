@@ -72,13 +72,15 @@ Pair on G2 with a six-digit bot code and device suffix. The SESSION screen shows
 https://github.com/mimimoneydev/signal-even-g2
 ```
 
-## Demo video URL (96 seconds, recommended)
+## Demo video URL (use the new 2:35 Full HD narrated video)
+
+Upload `docs/futures-video/signal-paperclip-workspace-g2-demo.mp4` to a GitHub release and paste its public URL here. Local transcript: `docs/futures-video/signal-paperclip-workspace-transcript.txt`.
 
 ```text
-https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-g2-demo.mp4
+[PASTE PUBLIC URL FOR signal-paperclip-workspace-g2-demo.mp4]
 ```
 
-Earlier 70-second cut, if a second link is needed:
+Earlier 96-second cut:
 
 ```text
 https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.1.0/signal-demo.mp4
@@ -86,11 +88,15 @@ https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.1.0/signal-d
 
 ## Packaged build (optional upload field)
 
+Use the production package with the live HTTPS whitelist:
+
 ```text
-apps/signal-g2/signal.ehpk
+apps/signal-g2/signal-production.ehpk
 ```
 
-Local file: `/Users/mike/Desktop/Hackathons/Heads Up - Even Realities/code/apps/signal-g2/signal.ehpk`
+Local file: `/Users/mike/Desktop/Hackathons/Heads Up - Even Realities/code/apps/signal-g2/signal-production.ehpk`
+
+`signal.ehpk` remains the local simulator package with `http://localhost:8787`.
 
 ## Feature requests (optional field)
 
@@ -132,9 +138,9 @@ Team members: [YOUR NAME]
 - [ ] Build name: Signal
 - [ ] Tracks: 03 primary, 04 second; Best Telegram if a separate option
 - [ ] Repo URL pasted and public
-- [ ] Demo video URL pasted and public (96 seconds, under the 3-minute limit)
+- [ ] New 2:35 Full HD narrated demo uploaded publicly and URL pasted (under the 3-minute limit)
 - [ ] Main description pasted
 - [ ] Feature requests pasted if the optional field exists
-- [ ] `.ehpk` uploaded if the optional field exists
+- [ ] `signal-production.ehpk` uploaded if the optional field exists (live whitelist, not localhost)
 - [ ] Team details filled
 - [ ] Submit before Nov 29, 23:59 Dubai / 19:59 UTC

@@ -1,0 +1,19 @@
+[Unit]
+Description=Signal G2 backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=signal
+Group=signal
+WorkingDirectory=/opt/signal-backend
+EnvironmentFile=/opt/signal-backend/.env
+ExecStart=/usr/bin/node /opt/signal-backend/node_modules/tsx/dist/cli.mjs src/index.ts
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

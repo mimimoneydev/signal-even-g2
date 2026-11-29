@@ -8,6 +8,7 @@ import { interpretBacktest, rulesInterpretation, type TradeOption } from './inte
 import type { Store } from './store.js'
 import type { AppConfig, IncomingMessage } from './types.js'
 import type { AdapterWithUpdates } from './telegram.js'
+import { registerMcpRoute } from './mcp.js'
 
 const COMPANION_PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -495,6 +496,13 @@ export function createSignalServer(config: AppConfig, store: Store, adapter: Ada
     const text = String(raw?.text ?? '')
     if (chatId && /^\/(ai|bt)\b/i.test(text)) void handleAiCommand(chatId, text)
     res.json({ ok: true })
+  })
+
+  registerMcpRoute(app, config, store, {
+    backtest: (symbol, interval, limit) => fetchBacktest(symbol, interval, limit, config.binanceBaseUrl),
+    interpret: (token, symbol, prompt, metrics) => buildInterpretation(token, symbol, prompt, metrics),
+    quote: quoteFor,
+    notify: notifyTelegram,
   })
 
   const server = createServer(app)

@@ -1,0 +1,29 @@
+# Signal + Paperclip + Google Workspace demo narration
+
+Label: Signal Paperclip Workspace G2 Demo
+
+This is a narrator transcript of the video. The visuals are real Even Hub simulator frames.
+
+01. Signal is an AI-assisted paper trading and work assistant for Even Realities G2 glasses. It brings Binance market data, OpenRouter interpretation, Telegram messages and Google Workspace context into one glanceable, reversible experience.
+
+02. This is the Even Hub simulator running the current Signal plugin. Pairing uses a six-digit Telegram bot code and a four-character device suffix. Each pair of glasses gets its own token and SQLite state.
+
+03. The session screen shows seeded paper positions with live Binance prices, value and PnL. No account, API key or wallet is used. Binance public REST is read-only, so the exchange side cannot place a real order.
+
+04. A tap fetches ninety-six public fifteen-minute candles and computes an SMA seven and twenty-five crossover backtest. Trade count, win rate, simulated return, drawdown and the last signal are all computed on the server.
+
+05. The same numbers go to OpenRouter. The model must return strict JSON: one short reading and exactly three options. Without a key, the app shows an explicit RULES badge instead. The model never invents prices or returns.
+
+06. Option A places a paper buy. The order updates the paper ledger and sends a receipt to Telegram. For three seconds, a tap can cancel the order, restore the previous position and send a cancellation message.
+
+07. The undo tap cancels that paper order. The previous position is restored and Telegram receives the cancellation. This is the safety story of the exchange track: a fast action, but a reversible one.
+
+08. Voice commands use the same pipeline. Long press and say, backtest ETH and give me options, and the backtest and options refresh on the glasses.
+
+09. A long press opens the digest of channels and armed alerts. Telegram remains the nervous system of the project: pairing, option summaries, alerts, receipts, cancellations and the original message triage all travel through it.
+
+10. Behind the glasses, Paperclip is the agent operating system. A Briefing Analyst combines Calendar, Gmail and Drive context with Signal tools, then writes an artifact and sends a Telegram note through OAuth consent. No Google credentials are stored in the project.
+
+11. All of this runs on the VPS over HTTPS. Paperclip uses an authenticated MCP bridge. Visit signal dot mimi dot money for the live backend and Telegram service. Visit g2 dot mimi dot money for the website with features, tracks and testing steps. Visit paperclip dot mimi dot money for the agent OS orchestrating Binance paper trading, Google Workspace and every message on the glasses or Telegram. Thank you.
+
+URLs: signal.mimi.money · g2.mimi.money · paperclip.mimi.money

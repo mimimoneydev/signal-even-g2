@@ -1,0 +1,9 @@
+{
+  "name": "Signal paper tools",
+  "transport": "http-json-rpc",
+  "url": "https://signal.mimi.money/mcp",
+  "headers": {
+    "x-paperclip-secret": "REPLACE_WITH_PAPERCLIP_SECRET"
+  },
+  "notes": "Map these fields to the Paperclip MCP connection form. The endpoint is read/write for paper orders only; no real trades are possible."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Briefing Analyst",
+  "goal": "Give the wearer a calm, two-line brief before the next meeting.",
+  "connections": [
+    "Google Calendar (read-only)",
+    "Gmail (read-only)",
+    "Drive (read-only)",
+    "Signal paper tools (MCP)"
+  ],
+  "routine": "weekdays 08:30 Asia/Dubai",
+  "steps": [
+    "Read the next Calendar event: title, start time, attendees.",
+    "Find at most two Gmail threads that need a decision or reply; do not include full message bodies.",
+    "Find one linked Drive doc or sheet, if present.",
+    "Call signal.backtest for BTC and signal.interpret with a one-line prompt.",
+    "Write one artifact with the meeting, mail summaries, Drive link, BTC reading and A/B/C options.",
+    "Call signal.notify with a maximum of 400 characters."
+  ],
+  "rules": [
+    "Paper only",
+    "No trading advice",
+    "No secrets in the artifact or Telegram note",
+    "No full message bodies"
+  ],
+  "notes": "Configuration reference for the Paperclip UI. Field names may differ; map this brief to the agent, connections and routine screens. No raw Google API key is used; access is user-authorized OAuth consent."
+}

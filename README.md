@@ -22,13 +22,13 @@ The demo starts on the paper session. Pairing uses a six-digit bot code plus a f
 ## Real Telegram mode
 
 1. Create a bot with @BotFather; copy its token.
-2. Copy `.env.example` to `.env` and set:
+2. Copy `.env.example` to `server/.env` and set it there. The backend runs from the `server/` workspace, so that is the file `dotenv` reads — a `.env` at the repository root is ignored.
    - `TELEGRAM_MODE=real`
    - `TELEGRAM_BOT_TOKEN=...`
    - `TELEGRAM_WEBHOOK_SECRET=...` (a random string you choose)
    - `TELEGRAM_ME_HANDLE=your_username`
    - optional `TELEGRAM_CHAT_IDS=...` to restrict watched chats
-   - optional `OPENROUTER_API_KEY=...` to make the backtest reading genuinely AI-generated; without a key the deterministic `RULES` reading is used automatically
+   - optional `OPENROUTER_API_KEY=...` in `server/.env` to make the backtest reading genuinely AI-generated; without a key the deterministic `RULES` reading is used automatically. Restart `npm run dev` after editing it; the card badge changes from `RULES` to `AI`.
    - optional `STT_API_KEY=...` for live microphone transcription
    - optional `SIGNAL_DB=...` (default `server/data/signal.sqlite`)
 3. Expose the backend publicly and register the webhook:
@@ -44,6 +44,10 @@ The demo starts on the paper session. Pairing uses a six-digit bot code plus a f
 6. Install `apps/signal-g2/signal.ehpk` through the Even developer portal, pair G2, and launch Signal.
 
 **Scope:** the bot reads only groups/channels it was added to. In real mode Telegram delivers Signal's option summaries, alerts, paper-order receipts and cancellations; it also supplies the original triage messages that open the message cards. Natural-language trading commands are demonstrated through the mic/transcript channel, not parsed from Telegram chat text.
+
+## Deploying the backend
+
+GitHub Pages cannot host this backend: it serves static files only, with no Node process, WebSocket support, SQLite file or server-side secrets. Use a Node host instead — Render or Railway (start command `npm run start`, Node 22, HTTPS and WebSockets included), Fly.io with a persistent volume for `server/data/signal.sqlite`, or a small VPS with Caddy. Set the variables from `server/.env` in the host's environment, register the Telegram webhook at `https://<your-host>/api/telegram/webhook`, then update the `network` whitelist in `apps/signal-g2/app.json` to that exact HTTPS origin and repack the `.ehpk`. GitHub Pages is fine for a landing page, docs, or the demo video — not for the plugin or its API. The VPS bundle also includes `site/`, a static project homepage for `g2.mimi.money` that explains features, both tracks, controls, safety and usage; `site/render.sh` substitutes the real hostnames before Caddy serves it.
 
 ## What it does
 
@@ -70,15 +74,18 @@ Express backend ── SQLite (devices, session, interpretations, orders, alerts
                  ├── interpreter: DeepSeek V4.1 Flash via OpenRouter → validated JSON, RULES fallback
                  ├── paper ledger: choose option → order → 3s undo → position restored
                  ├── Telegram adapter: options/alerts/receipts + pairing + triage messages
+                 ├── /mcp: paper-only tools for Paperclip agents (shared secret)
                  └── WS/HTTP per device ──▶ G2 plugin
                                              one 576×288 monochrome text container
                                              tap / swipe / long press / ring
 ```
 
+With `PAPERCLIP_SECRET` set, the backend also exposes an authenticated MCP endpoint for Paperclip agents. Paperclip runs as a separate Node 24 service on the same VPS and uses those tools for agent goals, skills and audits; see `docs/PAPERCLIP.md`.
+
 - `server/` — Express + `ws`, SQLite via built-in `node:sqlite`, backtest, interpreter, paper store, mock/real Telegram adapters.
 - `apps/signal-g2/` — Vite + TypeScript Even Hub SDK 0.0.16 plugin.
 - `scripts/demo.ts` — simulator automation and seven-frame capture.
-- `docs/` — demo storyboard and video, submission copy, feature requests, test report.
+- `docs/` — demo storyboard and video, submission copy, feature requests, test report, Paperclip and Workspace integration.
 
 ## Controls on G2
 
@@ -93,8 +100,8 @@ Express backend ── SQLite (devices, session, interpretations, orders, alerts
 
 ## Verification status
 
-- **36 automated tests pass** (29 backend, 7 frontend), including deterministic backtest, AI JSON parsing and rules fallback, paper order/undo, alerts, Binance quotes and screen layout.
-- **96-second captioned demo:** `docs/futures-video/signal-futures-g2-demo.mp4` with a timestamped text transcript at `docs/futures-video/signal-futures-transcript.txt`; the shorter first cut remains `docs/demo-video/signal-demo.mp4`.
+- **39 automated tests pass** (32 backend, 7 frontend), including deterministic backtest, AI JSON parsing and rules fallback, paper order/undo, alerts, Binance quotes, MCP bridge and screen layout.
+- **New 2:35 Full HD narrated demo:** `docs/futures-video/signal-paperclip-workspace-g2-demo.mp4` with transcript `docs/futures-video/signal-paperclip-workspace-transcript.txt`; it covers the current project with Paperclip, Google Workspace, Telegram and the three live `mimi.money` URLs. The earlier 96-second captioned demo remains `docs/futures-video/signal-futures-g2-demo.mp4`.
 - The demo shows the honest `RULES` fallback because no live OpenRouter key was available; the `AI` path is covered by a stubbed HTTP test.
 - End-to-end demo verified: session → backtest → options → Telegram delivery → paper order → undo → alert → voice command.
 - SQLite state verified to survive a backend restart; per-device message IDs are scoped.

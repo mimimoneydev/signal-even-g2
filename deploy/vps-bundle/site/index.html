@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal — a calm control room on your glasses</title>
+<meta name="description" content="Signal turns Binance market data, an OpenRouter reading, Telegram messages and Google Workspace context into one glanceable, reversible action on Even G2.">
+<style>
+:root{--bg:#07100c;--panel:#0e1b14;--panel2:#12251a;--ink:#e9f4ec;--muted:#9bb0a1;--line:#234a33;--green:#9fe870;--green2:#5dc98a;--red:#ff7b72;--amber:#f2c14e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(7,16,12,.92);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;height:64px}.brand{display:flex;gap:12px;align-items:center;font-weight:600;font-size:18px;color:var(--ink)}.brand b{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--green);border-radius:9px;color:var(--green);font-size:16px}.navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted)}.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--green)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:88px 0 64px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;text-transform:uppercase}h1{font-size:64px;line-height:1.02;margin:16px 0 20px;letter-spacing:-.04em}h1 span{color:var(--green)}.lede{font-size:20px;color:#cfe0d4;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 18px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px}.btn.primary{background:var(--green);border-color:var(--green);color:#07100c;font-weight:600}.btn:hover{text-decoration:none;border-color:var(--green)}
+.glasses{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}.gscreen{background:#06120c;border:1px solid #31553d;border-radius:12px;padding:22px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.9;color:var(--green)}.gscreen .dim{color:#6f9a7b}.gbar{display:flex;gap:6px;margin-bottom:18px}.gbar i{width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.7}.gbar i:nth-child(2){opacity:.4}.gbar i:nth-child(3){opacity:.2}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--muted);margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 80px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.stat b{display:block;font-size:26px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+section{padding:64px 0;border-top:1px solid var(--line)}h2{font-size:34px;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}.sub{color:var(--muted);max-width:760px;margin-bottom:32px}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card p{color:var(--muted);margin:0}.num{color:var(--green);font-family:ui-monospace,monospace;font-size:12px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{color:var(--green);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}td:first-child{color:#cfe0d4;width:34%}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.stack div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stack b{display:block;font-size:17px;margin-bottom:6px}.stack span{color:var(--muted);font-size:13px}
+.steps{counter-reset:s}.step{position:relative;padding:0 0 22px 52px}.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;width:36px;height:36px;border:1px solid var(--green);border-radius:10px;display:grid;place-items:center;color:var(--green);font-family:ui-monospace,monospace;font-size:12px}.step b{display:block}.step span{color:var(--muted)}
+.urls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.url{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.url code{display:block;color:var(--green);font-size:13px;margin:8px 0}.url span{color:var(--muted);font-size:13px}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.clean li{padding-left:24px;position:relative;color:var(--muted)}ul.clean li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.note{border-left:3px solid var(--amber);background:#1b1a10;padding:14px 18px;border-radius:0 10px 10px 0;color:#e8d9a8;font-size:14px;margin-top:22px}
+.cmd{display:block;background:#06120c;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--green);overflow-x:auto;white-space:pre-wrap;margin:8px 0 14px}
+.testgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.testgrid .card{padding:24px}.testgrid ol{padding-left:22px;margin:0}.testgrid li{margin-bottom:10px;color:var(--muted)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:56px}.stats{grid-template-columns:repeat(2,1fr)}.g3,.g4,.g2,.stack,.urls,.testgrid{grid-template-columns:1fr}h1{font-size:46px}.navlinks{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand"><b>S</b><span>Signal for Even G2</span></div><nav class="navlinks"><a href="#features">Features</a><a href="#tracks">Tracks</a><a href="#how">How it works</a><a href="#test">Test on G2</a><a href="#architecture">Architecture</a><a href="#safety">Safety</a></nav></div></header>
+
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow">Heads Up · Even Realities Hackathon</div>
+<h1>Signal<span>.</span></h1>
+<p class="lede">A calm control room for your money, messages and work — delivered to the small display in front of your eyes. One glance to understand. One tap to act. Three seconds to undo.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-g2-demo.mp4">Watch the 96-second demo</a><a class="btn" href="https://github.com/mimimoneydev/signal-even-g2">View the repository</a></div>
+</div>
+<div class="glasses">
+<div class="gscreen"><div class="gbar"><i></i><i></i><i></i></div>
+<div class="dim">SESSION 1/3</div>BTC 59,803 <span class="dim">-3.05%</span><br>
+<div class="dim">SMA7x25 · 96 candles · RULES</div><br>
+<span>AI READING (0.60)</span><br>
+A PAPER BUY 0.02 BTC<br>
+B WAIT<br>
+C REDUCE 0.02 BTC<br><br>
+<div class="dim">PAPER ONLY · NOT ADVICE</div>
+</div>
+<div class="badge">Simulator-verified · one 576×288 text container</div>
+</div>
+</div>
+
+<div class="wrap stats">
+<div class="stat"><b>39</b><span>automated tests passing</span></div>
+<div class="stat"><b>96s</b><span>captioned demo video</span></div>
+<div class="stat"><b>3s</b><span>reversible action window</span></div>
+<div class="stat"><b>4</b><span>connected systems</span></div>
+<div class="stat"><b>2</b><span>hackathon tracks</span></div>
+</div>
+
+<section id="features"><div class="wrap">
+<h2>What Signal does</h2>
+<p class="sub">It does not dump a dashboard into your eyesight. It shows the one thing that needs you, explains why, and lets you act without reaching for a phone.</p>
+<div class="grid g3">
+<div class="card"><div class="num">01 · EXCHANGE</div><h3>Paper exchange session</h3><p>Live Binance 24-hour prices, seeded paper positions, value and PnL. No account, API key or wallet is used.</p></div>
+<div class="card"><div class="num">02 · EVIDENCE</div><h3>Deterministic backtest</h3><p>A tap computes SMA7/25 over 96 public 15-minute candles: trades, win rate, simulated return, max drawdown and last signal.</p></div>
+<div class="card"><div class="num">03 · AI</div><h3>AI reading with a fallback</h3><p>OpenRouter turns only those computed numbers into one short reading and three options. Without a key, an explicit RULES badge explains the deterministic fallback.</p></div>
+<div class="card"><div class="num">04 · ACTION</div><h3>One tap, three-second undo</h3><p>Choose A, B or C and confirm with a tap or ring tap. A paper order can be cancelled within three seconds, restoring the previous position.</p></div>
+<div class="card"><div class="num">05 · MESSAGING</div><h3>Telegram as the nervous system</h3><p>Pairing codes, option summaries, alerts, receipts, cancellations and the original attention filter all travel through Telegram.</p></div>
+<div class="card"><div class="num">06 · WORK</div><h3>Paperclip agent organization</h3><p>A separate Paperclip service gives the project goals, skills, budgets, approvals and an audit trail. An optional Workspace agent adds Calendar, Gmail and Drive context.</p></div>
+</div></div></section>
+
+<section id="tracks"><div class="wrap">
+<h2>Built for two tracks at once</h2>
+<p class="sub">The core integration stays honest in both tracks: market data and a paper ledger for Exchanges &amp; Stocks; an AI interpretation loop plus agent orchestration for AI Assistants &amp; Work.</p>
+<h3>Track 03 · Exchanges &amp; Stocks</h3>
+<table><thead><tr><th>Brief requirement</th><th>How Signal answers it</th></tr></thead><tbody>
+<tr><td>Follow PnL and positions</td><td>SESSION card shows live Binance quotes, paper positions, value and PnL, with alerts in the long-press digest.</td></tr>
+<tr><td>Confirm quick actions</td><td>Three labelled options A/B/C, one-tap paper order, and an immediate three-second undo that restores the position.</td></tr>
+<tr><td>Use the provider API properly</td><td>Binance public REST only. Read-only klines and quotes. No account key, wallet, custody or real order.</td></tr>
+</tbody></table>
+<h3 style="margin-top:34px">Track 04 · AI Assistants &amp; Work</h3>
+<table><thead><tr><th>Brief requirement</th><th>How Signal answers it</th></tr></thead><tbody>
+<tr><td>Get a short answer from AI</td><td>OpenRouter runs DeepSeek V4.1 Flash on server-computed metrics with strict-JSON validation and a clearly badged RULES fallback.</td></tr>
+<tr><td>Act by voice and approve</td><td>Long press and say “backtest ETH and give me options”; swipe to choose an option and tap to approve a paper action.</td></tr>
+<tr><td>Work context and governance</td><td>Paperclip supplies the Briefing Analyst, Calendar, Gmail and Drive context, routines, budgets, approvals and an auditable MCP tool history.</td></tr>
+</tbody></table>
+<div class="note">Workspace access is user-authorized OAuth consent inside Paperclip. No Google credential is stored in this project. The built-in connector is experimental and requires a Workspace account registered for Google Developer Preview.</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<div class="grid g2 steps">
+<div class="step"><b>Pair once</b><span>A six-digit bot code and a four-character G2 suffix create a per-device token.</span></div>
+<div class="step"><b>Read the session</b><span>The SESSION card shows paper positions and live Binance prices in one glance.</span></div>
+<div class="step"><b>Run the backtest</b><span>A tap fetches 96 public candles and computes SMA7/25 metrics on the server.</span></div>
+<div class="step"><b>See the AI reading</b><span>OpenRouter returns one line and exactly three options; RULES fallback keeps the demo honest.</span></div>
+<div class="step"><b>Act and undo</b><span>Choose an option, tap to send a paper order, tap again within three seconds to cancel.</span></div>
+<div class="step"><b>Stay informed</b><span>Telegram carries receipts and alerts; Paperclip carries the work context and audit trail.</span></div>
+</div></div></section>
+
+<section id="architecture"><div class="wrap">
+<h2>Three addresses, one project</h2>
+<p class="sub">The public homepage, the G2 backend and the agent organization live on the same VPS but have separate origins, runtimes and data stores.</p>
+<div class="urls">
+<div class="url"><span>Project homepage</span><code>https://g2.mimi.money</code><span>This site: features, tracks, usage and safety.</span></div>
+<div class="url"><span>G2 backend + MCP</span><code>https://signal.mimi.money</code><span>Express, WebSocket, SQLite, Binance, OpenRouter and Telegram. Paperclip calls /mcp here.</span></div>
+<div class="url"><span>Paperclip</span><code>https://paperclip.mimi.money</code><span>Agent org, Workspace connection, Briefing Analyst routines and audit history.</span></div>
+</div>
+<div class="stack"><div><b>Binance</b><span>Public REST klines and 24h quotes. Read-only.</span></div><div><b>OpenRouter</b><span>DeepSeek V4.1 Flash, strict JSON, RULES fallback.</span></div><div><b>Telegram</b><span>Pairing, options, alerts, receipts, undo and triage.</span></div><div><b>Google Workspace</b><span>Optional Calendar, Gmail and Drive brief via Paperclip OAuth.</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Controls on G2</h2>
+<table><thead><tr><th>Gesture</th><th>Session</th><th>Options</th><th>Sent</th></tr></thead><tbody>
+<tr><td>Tap / ring tap</td><td>Run backtest</td><td>Open reading or send</td><td>Undo within 3s</td></tr>
+<tr><td>Swipe down</td><td>Next position</td><td>Next option A/B/C</td><td>—</td></tr>
+<tr><td>Swipe up</td><td>—</td><td>Back to session</td><td>—</td></tr>
+<tr><td>Long press</td><td>Voice command / digest</td><td>Voice / digest</td><td>Voice / digest</td></tr>
+<tr><td>Double tap</td><td>Exit</td><td>Exit</td><td>Exit</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="test"><div class="wrap">
+<h2>Test Signal on G2 glasses</h2>
+<p class="sub">There are two paths. The simulator proves the whole flow in minutes with no hardware. The real-G2 path proves the display, ring, microphone and Telegram delivery on the device.</p>
+<div class="testgrid">
+<div class="card"><h3>A. Simulator — no glasses required</h3>
+<ol>
+<li>Install dependencies and start the backend plus the Even Hub simulator.</li>
+<span class="cmd">npm install
+npm run dev
+npm run simulate</span>
+<li>Open the simulator URL printed in the terminal, then open <code>https://signal.mimi.money/</code> on the same machine as the companion page.</li>
+<li>In mock mode, pair instantly from the companion page, or use the six-digit code and device suffix shown on the simulated glasses.</li>
+<li>Confirm <code>SESSION 1/3</code> with live Binance prices, paper positions, value and PnL.</li>
+<li>Tap to run the SMA7/25 backtest. Tap again to see the AI reading and A/B/C options.</li>
+<li>Swipe to choose an option, tap to place a paper order, then tap within three seconds to undo it.</li>
+<li>Long press for the channel digest. Run <code>npm run demo</code> to capture the full ten-frame walkthrough.</li>
+</ol>
+</div>
+<div class="card"><h3>B. Real G2 hardware</h3>
+<ol>
+<li>Deploy the backend over public HTTPS. Set <code>TELEGRAM_MODE=real</code>, the bot token, webhook secret, and optionally <code>OPENROUTER_API_KEY</code> and <code>STT_API_KEY</code>.</li>
+<li>Register the webhook at <code>https://signal.mimi.money/api/telegram/webhook</code> with the same secret. Add the bot to a test group and disable Telegram privacy mode with @BotFather so it sees ordinary messages.</li>
+<li>Replace the network whitelist in <code>apps/signal-g2/app.json</code> with <code>https://signal.mimi.money</code>, then run <code>npm run pack -w apps/signal-g2</code>.</li>
+<li>Upload <code>signal.ehpk</code> through the Even developer portal, enable developer access, pair your G2 in the Even Realities App, and launch Signal.</li>
+<li>Read the six-digit code and four-character device suffix on the glasses, then enter both on the companion page at <code>https://signal.mimi.money/</code>.</li>
+<li>In the test group, send a message that mentions you, asks a question or contains a decision keyword. Confirm the glasses card shows the <code>why:</code> line.</li>
+<li>Tap to open the draft, then tap or ring-tap to send. Verify the Telegram receipt, then tap again within three seconds to delete the message and restore the item.</li>
+<li>Long press for the digest, then long press and say “backtest ETH and give me options” to test voice-driven option generation.</li>
+</ol>
+</div>
+</div>
+<h3 style="margin-top:34px">Expected-result checklist</h3>
+<table><thead><tr><th>Check</th><th>What you should see</th><th>If it fails</th></tr></thead><tbody>
+<tr><td>Pairing</td><td>Code and device suffix on G2, then a paired companion page.</td><td>Check the backend is HTTPS and the device token is scoped.</td></tr>
+<tr><td>Session</td><td>Three paper positions with live BTC, ETH and SOL quotes.</td><td>Check Binance access and <code>/health</code>.</td></tr>
+<tr><td>Backtest</td><td>Trade count, win rate, simulated return, drawdown and last signal.</td><td>Confirm the 96-candle public kline call succeeds.</td></tr>
+<tr><td>AI reading</td><td><code>AI</code> with a live OpenRouter key, or an honest <code>RULES</code> badge.</td><td>The fallback is expected when no key is set.</td></tr>
+<tr><td>Send and undo</td><td>Telegram receipt, then <code>PAPER CANCELLED</code> after the undo tap.</td><td>The bot may need group admin rights to delete its message.</td></tr>
+<tr><td>Voice and digest</td><td>A new ETH options card, plus latest channels on long press.</td><td>Mic permission and <code>STT_API_KEY</code> are required on real hardware.</td></tr>
+<tr><td>Workspace brief</td><td>Paperclip artifact and a short Telegram note from <code>signal.notify</code>.</td><td>Confirm Developer Preview registration and the experimental connector flag.</td></tr>
+</tbody></table>
+<div class="note">All tests are paper-only. No wallet, exchange key, custody or real order is involved. The simulator has no voice-injection endpoint, so the recorded demo uses a backend transcript channel; live microphone STT is only exercised on real G2 hardware.</div>
+</div></section>
+
+<section id="safety"><div class="wrap">
+<h2>Safety by construction</h2>
+<ul class="clean">
+<li>Every market action is paper-only. No wallet, custody, exchange key or real order exists in the project.</li>
+<li>The LLM receives only server-computed numbers and must return validated JSON; invalid or failed responses fall back to RULES.</li>
+<li>Every paper order has a three-second undo that restores the previous position and notifies Telegram.</li>
+<li>Device tokens scope SQLite state; pairing requires both a bot code and a device suffix.</li>
+<li>API keys and bot tokens stay on the backend. The G2 app bundle contains no secret.</li>
+<li>Workspace access uses OAuth consent in Paperclip; no Google credential is stored in the repository.</li>
+</ul>
+</div></section>
+
+<section><div class="wrap">
+<h2>Use it</h2>
+<p class="sub">The shortest path is the recorded simulator demo. The full path needs an Even developer account, a Telegram bot, a public HTTPS backend and a paired G2.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-g2-demo.mp4">Watch the demo</a><a class="btn" href="https://github.com/mimimoneydev/signal-even-g2">Read the setup guide</a><a class="btn" href="https://signal.mimi.money/health">Check backend health</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot"><span>Signal · MIT © 2026 · Heads Up: Even Realities Hackathon</span><span><a href="https://github.com/mimimoneydev/signal-even-g2">Repository</a> · <a href="https://github.com/mimimoneydev/signal-even-g2/releases/download/v0.2.0/signal-futures-g2-demo.mp4">Demo video</a> · <a href="https://paperclip.mimi.money">Paperclip</a></span></div></footer>
+</body>
+</html>

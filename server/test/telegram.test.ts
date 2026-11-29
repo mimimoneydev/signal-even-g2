@@ -16,6 +16,7 @@ const config: AppConfig = {
   pairingTtlMs: 600000,
   binanceBaseUrl: 'https://api.binance.com',
   marketTtlMs: 30000,
+  paperclipSecret: 'test-paperclip-secret',
   dbFile: ':memory:',
 }
 

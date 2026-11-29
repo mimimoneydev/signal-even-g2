@@ -68,4 +68,5 @@ export interface AppConfig {
   dbFile: string
   binanceBaseUrl: string
   marketTtlMs: number
+  paperclipSecret: string
 }

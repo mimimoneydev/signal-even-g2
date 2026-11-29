@@ -12,7 +12,11 @@
     "test": "npm test -w server && npm test -w apps/signal-g2",
     "simulate": "npm run simulate -w apps/signal-g2",
     "demo": "tsx scripts/demo.ts",
-    "demo:futures": "tsx scripts/demo-futures.ts"
+    "demo:futures": "tsx scripts/demo-futures.ts",
+    "start": "npm run start -w server"
+  },
+  "engines": {
+    "node": ">=22.5.0"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",

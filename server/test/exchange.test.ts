@@ -18,6 +18,7 @@ const config: AppConfig = {
   dbFile: ':memory:',
   binanceBaseUrl: 'https://api.binance.com',
   marketTtlMs: 30000,
+  paperclipSecret: 'test-paperclip-secret',
 }
 
 afterEach(() => vi.unstubAllGlobals())

@@ -22,5 +22,6 @@ export function loadConfig(): AppConfig {
     dbFile: str('SIGNAL_DB', 'data/signal.sqlite'),
     binanceBaseUrl: str('BINANCE_BASE_URL', 'https://api.binance.com').replace(/\/$/, ''),
     marketTtlMs: Number(str('MARKET_TTL_MS', '30000')),
+    paperclipSecret: str('PAPERCLIP_SECRET'),
   }
 }

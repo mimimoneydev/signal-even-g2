@@ -1,0 +1,22 @@
+# Rename to Caddyfile and replace the domains before starting Caddy.
+# Caddy obtains HTTPS automatically and proxies WebSocket upgrades by default.
+
+# Project homepage: static files rendered by site/render.sh.
+g2.mimi.money {
+	root * /opt/signal-backend/site
+	encode gzip
+	file_server
+}
+
+signal.mimi.money {
+	reverse_proxy 127.0.0.1:8787
+}
+
+# Paperclip gets its own authenticated host. Generate the hash with:
+#   caddy hash-password --plaintext 'choose-a-strong-password'
+paperclip.mimi.money {
+	basic_auth {
+		demo REPLACE_WITH_CADDY_HASH
+	}
+	reverse_proxy 127.0.0.1:3100
+}
